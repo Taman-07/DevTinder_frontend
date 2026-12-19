@@ -30,12 +30,18 @@ const Navbar = () => {
     if (document.activeElement) document.activeElement.blur();
   };
 
-  // links shown in the bar (desktop); phones use the bottom tab bar
-  const links = [
-    { to: "/", label: isAlumni ? "Alumni" : "Mentors", end: true },
-    { to: "/connections", label: "Connections" },
-    { to: "/requests", label: "Requests" },
-  ];
+  // students: Mentors + Connections
+  // alumni:   Alumni + Connections + Requests (they receive requests)
+  const links = isAlumni
+    ? [
+        { to: "/", label: "Alumni", end: true },
+        { to: "/connections", label: "Connections" },
+        { to: "/requests", label: "Requests" },
+      ]
+    : [
+        { to: "/", label: "Mentors", end: true },
+        { to: "/connections", label: "Connections" },
+      ];
 
   const navLinkClass = ({ isActive }) =>
     "px-4 h-10 inline-flex items-center rounded-xl text-sm font-medium transition-colors " +
@@ -63,75 +69,69 @@ const Navbar = () => {
           </nav>
         )}
 
-        {/* RIGHT: USER AREA */}
-        <div className="shrink-0 flex items-center justify-end gap-3">
-          {user ? (
-            <>
-              <div className="hidden sm:block text-right leading-tight">
-                <p className="text-sm font-semibold">Hello, {user.firstName}</p>
-                <p className="text-xs text-base-content/60">
-                  {isAlumni ? "Alumni" : "Student"}
-                </p>
-              </div>
+        {/* RIGHT: USER AREA (only when logged in) */}
+        {user && (
+          <div className="shrink-0 flex items-center justify-end gap-3">
+            <div className="hidden sm:block text-right leading-tight">
+              <p className="text-sm font-semibold">Hello, {user.firstName}</p>
+              <p className="text-xs text-base-content/60">
+                {isAlumni ? "Alumni" : "Student"}
+              </p>
+            </div>
 
-              <div className="dropdown dropdown-end">
-                <div
-                  tabIndex={0}
-                  role="button"
-                  aria-label="Open menu"
-                  className="btn btn-ghost btn-circle avatar ring-2 ring-primary/70 ring-offset-2 ring-offset-[#1a0d11]"
-                >
-                  <div className="w-10 rounded-full">
-                    <img alt="Your profile" src={user.photoUrl} />
-                  </div>
+            <div className="dropdown dropdown-end">
+              <div
+                tabIndex={0}
+                role="button"
+                aria-label="Open menu"
+                className="btn btn-ghost btn-circle avatar ring-2 ring-primary/70 ring-offset-2 ring-offset-[#1a0d11]"
+              >
+                <div className="w-10 rounded-full">
+                  <img alt="Your profile" src={user.photoUrl} />
                 </div>
-
-                <ul
-                  tabIndex={0}
-                  className="menu dropdown-content bg-base-200 border border-white/10 rounded-2xl z-50 mt-4 w-56 p-2 shadow-2xl"
-                >
-                  {/* name (mobile, since the name is hidden in the bar) */}
-                  <li className="sm:hidden px-3 py-2 pointer-events-none">
-                    <span className="flex flex-col items-start gap-0 p-0">
-                      <span className="text-sm font-semibold">
-                        Hello, {user.firstName}
-                      </span>
-                      <span className="text-xs text-base-content/50">
-                        {isAlumni ? "Alumnus" : "Student"}
-                      </span>
-                    </span>
-                  </li>
-
-                  <li>
-                    <Link
-                      to="/profile"
-                      onClick={closeMenu}
-                      className="rounded-xl py-3 text-sm font-medium"
-                    >
-                      Profile
-                    </Link>
-                  </li>
-
-                  <li>
-                    <a
-                      onClick={() => {
-                        closeMenu();
-                        handleLogout();
-                      }}
-                      className="rounded-xl py-3 text-sm font-medium text-error hover:bg-error/10"
-                    >
-                      Logout
-                    </a>
-                  </li>
-                </ul>
               </div>
-            </>
-          ) : (
-            <Link to="/login" className="btn btn-primary btn-sm h-10 rounded-xl px-5">
-              Log in
-            </Link>
-          )}
-        </div>
+
+              <ul
+                tabIndex={0}
+                className="menu dropdown-content bg-base-200 border border-white/10 rounded-2xl z-50 mt-4 w-56 p-2 shadow-2xl"
+              >
+                {/* name (mobile, since the name is hidden in the bar) */}
+                <li className="sm:hidden px-3 py-2 pointer-events-none">
+                  <span className="flex flex-col items-start gap-0 p-0">
+                    <span className="text-sm font-semibold">
+                      Hello, {user.firstName}
+                    </span>
+                    <span className="text-xs text-base-content/50">
+                      {isAlumni ? "Alumnus" : "Student"}
+                    </span>
+                  </span>
+                </li>
+
+                <li>
+                  <Link
+                    to="/profile"
+                    onClick={closeMenu}
+                    className="rounded-xl py-3 text-sm font-medium"
+                  >
+                    Profile
+                  </Link>
+                </li>
+
+                <li>
+                  <a
+                    onClick={() => {
+                      closeMenu();
+                      handleLogout();
+                    }}
+                    className="rounded-xl py-3 text-sm font-medium text-error hover:bg-error/10"
+                  >
+                    Logout
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
