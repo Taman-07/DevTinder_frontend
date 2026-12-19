@@ -25,9 +25,9 @@ const Body = () => {
       });
       dispatch(addUser(res.data));
     } catch (err) {
-      // only redirect if we are not already on the login page
-      if (err.response?.status === 401 && location.pathname !== "/login") {
-        navigate("/login");
+      // any failure means "not logged in": go to the signup/login page
+      if (location.pathname !== "/login") {
+        navigate("/login", { replace: true });
       }
     } finally {
       setChecking(false);
